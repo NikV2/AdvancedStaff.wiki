@@ -1,223 +1,180 @@
-```yaml
 # +----------------------------------------------------------------------------------------------+
 # |                                                                                              |
-# |                                        SuperEnchantments                                     |
+# |                                          AdvancedStaff                                       |
+# |                                                                                              |
+# |                               Discord: https://discord.gg/m7j2Y9H                            |
 # |                                                                                              |
 # |                                           Author: Nik                                        |
 # |                                                                                              |
 # +----------------------------------------------------------------------------------------------+
-# Enchant Book Settings
-books:
+# Should we check for updates on startup?
+check_updates: true
 
-  # The display name of the custom enchantment books
-  name: '&bEnchanted Book'
+# Vanish Settings
+vanish:
 
-  # The material to use for custom enchantment books
-  material: BOOK
+  # Typing the aliases below will execute the vanish command
+  aliases:
+    - vanish
+    - v
 
-  # Should the custom enchantment book glow?
-  glow: true
+  # Should we disable the vanished player's collision?
+  disable_collisions: true
 
-  # The lore of the custom enchantment book
-  # NOTE: The name of the enchantment will always show first
-  # Placeholders: %description%, %applicable%
-  lore:
-    - ''
-    - '%description%'
-    - ''
-    - '&6Applies to: &a%applicable%'
+  # Should we prevent the vanished player from dropping items?
+  disable_item_drop: true
 
-# Random Enchantment Book Settings
-random_enchantment_book:
+  # Should we disable the vanished player's join-quit messages?
+  disable_join_quit_messages: true
 
-  # The display name of the random enchantment book
-  name: '&#FF0000&lR&#FF1D00&la&#FF3A00&ln&#FF5700&ld&#FF7300&lo&#FF9000&lm&#FFAE00&l &#FFCB00&lE&#FFE800&ln&#F3FF00&lc&#B9FF00&lh&#80FF00&la&#46FF00&ln&#0CFF00&lt&#00D12E&lm&#009768&le&#005DA2&ln&#0023DC&lt&#0D00FB&l &#2F00F1&lB&#5100E7&lo&#7200DD&lo&#9400D3&lk'
+  # Should we prevent the vanished player from picking up items?
+  disable_item_pick: true
 
-  # The material to use for the random enchantment book
-  material: BOOK
+  # Should we prevent the vanished player from being targeted by mobs?
+  disable_mob_targeting: true
 
-  # Should the random enchantment book glow?
-  glow: true
+  # Should chest opening for vanished players be silent?
+  # Nearby players will not hear or see the chest being opened
+  silent_chest_opening: true
 
-  # The lore of the random enchantment book
-  lore:
-    - ''
-    - '&6Right Click'
-    - '&6To receive a random enchantment book!'
-    - ''
-    - '&2&nCommon:&f %common_chance%'
-    - '&3&nRare:&f %rare_chance%'
-    - '&5&nLegendary:&f %legendary_chance%'
-    - ''
+  # Should we disable the vanished player's physical events?
+  # This prevents vanished players from enabling pressure plates and so on
+  disable_physical_events: true
 
-  # The chance of the book giving a common rarity enchantment
-  common_chance: 50.0
+  # How often should the actionbar update for vanished players?
+  # (In ticks)
+  actionbar_update: 20
 
-  # The chance of the book giving a rare rarity enchantment
-  rare_chance: 30.0
+# Freeze Settings
+freeze:
 
-  # The chance of the book giving a legendary rarity enchantment
-  legendary_chance: 20.0
+  # Typing the aliases below will execute the freeze command
+  aliases:
+    - freeze
 
-# Anvil Settings
-anvil:
+  # The commands that will be executed once a frozen player disconnects
+  # (%nl% for new line)
+  logout_commands:
+    - ban %player% Logged out during staff interrogation
 
-  # Should players be able to apply enchant books to tools in an anvil?
-  enabled: true
+  # How often should the actionbar update for frozen players?
+  # (In ticks)
+  actionbar_update: 20
 
-  # The maximum limit of custom enchantments allowed in a single piece
-  limit: 3
+# Staff Chat Settings
+staff_chat:
 
-  # The XP level cost of applying an enchant in the anvil
-  cost: 5
+  # Typing the aliases below will execute the staffchat command
+  aliases:
+    - staffchat
+    - sc
 
-# Enchanter Settings
-# Players spend experience on a random custom enchantment book
-enchanter:
+  # The chat formatting that will show to staff members
+  # Placeholders: %message%, %player%
+  # Color codes are supported
+  format: '&f&l[&bStaffChat&f&l] &b%player%&f» &9%message%'
 
-  # Should the enchanter menu and its command work?
-  enabled: true
+  # Should staff chat messages also be shown to the console?
+  console: true
 
-  # The title of the menu
-  title: '&9Enchanter'
+  # Should staff chat be disabled when staff members quit?
+  disable_on_quit: true
 
-  # The rows of the menu
-  # From 1 to 6
-  rows: 3
+# Staff Mode Settings
+staffmode:
 
-  # The item that fills the empty slots of the menu
-  # NONE to leave them empty
-  filler: GRAY_STAINED_GLASS_PANE
+  # Typing the aliases below will execute the staffmode command
+  aliases:
+    - staffmode
 
-  # What the offers cost
-  # LEVELS or POINTS (experience points)
-  cost_type: LEVELS
+  # Should we put players who enter the staff mode to creative?
+  creative: true
 
-  # NONE to disable
-  # Played when a book is bought
-  success_sound: entity.player.levelup
+  # Should we put players who enter the staff mode to flight mode?
+  flight: true
 
-  # NONE to disable
-  # Played when a purchase fails
-  fail_sound: entity.villager.no
+  # Should we put players who enter the staff mode to vanish mode?
+  vanish: true
 
-  # The offers of the enchanter
-  # Every section is an offer, copy one and rename it to add another
-  offers:
-    common:
+  # Should we prevent any type of interaction with the staff inventory items?
+  prevent_interacting_with_staff_items: true
 
-      # The slot of the offer in the menu, counting from 0
-      slot: 11
+  # Should we prevent the random teleportation from teleporting to staff members?
+  prevent_teleporting_to_other_staff: true
 
-      # The item of the offer
-      material: BOOK
+# Inventory Settings
+inventory:
 
-      # The display name of the offer
-      name: '&a&lCommon Enchantment'
+  # Typing the aliases below will execute the inventory command
+  aliases:
+    - inventory
 
-      # The lore of the offer
-      # Placeholders: %cost%, %type%, %balance%, %enchants%
-      lore:
-        - '&7Buy a random enchant book'
-        - ''
-        - '&7Cost: &f%cost% %type%'
-        - '&7You have: &f%balance% %type%'
-        - '&7Possible enchants: &f%enchants%'
-        - ''
-        - '&b&lClick &7to buy'
+# Staff PIN Settings
+staff_pin:
 
-      # The experience the offer costs
-      # Levels or points, depending on enchanter.cost_type
-      cost: 15
+  # Typing the aliases below will execute the staffpin command
+  aliases:
+    - staffpin
+    - pin
 
-      # The permission that is needed to buy the offer
-      # Leave it empty for none
-      permission: ''
+  # Minimum PIN length
+  min_length: 4
 
-      # The enchants that can be rolled, empty means every enabled enchant
-      # Add a weight with a colon to change the chances, like blast:3
-      # The default weight is 1
-      enchants:
-        - glow
-        - curse
-        - swift
-        - strike
-        - harvester
-        - planter
-        - rejuvenation
-        - executioner
-        - frostbite
-    rare:
-      slot: 13
-      material: BOOK
-      name: '&9&lRare Enchantment'
-      lore:
-        - '&7Buy a random enchant book'
-        - ''
-        - '&7Cost: &f%cost% %type%'
-        - '&7You have: &f%balance% %type%'
-        - '&7Possible enchants: &f%enchants%'
-        - ''
-        - '&b&lClick &7to buy'
-      cost: 30
-      permission: ''
-      enchants:
-        - dodge
-        - autosmelt
-        - sniper
-        - telepathy
-        - charge
-        - haste
-        - juggernaut
-        - windburst
-    legendary:
-      slot: 15
-      material: BOOK
-      name: '&6&lLegendary Enchantment'
-      lore:
-        - '&7Buy a random enchant book'
-        - ''
-        - '&7Cost: &f%cost% %type%'
-        - '&7You have: &f%balance% %type%'
-        - '&7Possible enchants: &f%enchants%'
-        - ''
-        - '&b&lClick &7to buy'
-      cost: 50
-      permission: ''
-      enchants:
-        - blast
-        - lifesteal
-        - smithing
-        - thunder
-        - lumberjack
-        - aegis
-        - penetration
-        - piercingsoul
-        - regeneration
+  # Maximum PIN length
+  max_length: 12
 
-# Disenchanter Settings
-# Players remove a custom enchant from the item in their hand and get its book back
-disenchanter:
+  # Should staff PINs contain numbers only?
+  numeric_only: true
 
-  # Should the disenchanter menu and its command work?
-  enabled: true
+  # Hash algorithm used to protect newly registered staff PINs
+  # Supported: SHA256, SHA512
+  hash_method: SHA256
 
-  # The title of the menu
-  title: '&9Remove Enchantments'
+  # Commands staff can use while their PIN is locked
+  excluded_commands:
+    - login
+    - log
+    - l
+    - register
+    - reg
+    - email
+    - captcha
+    - 2fa
+    - totp
 
-  # What removing an enchant costs
-  # 0 is free
-  cost: 0
+# Report Settings
+report:
 
-  # LEVELS or POINTS (experience points)
-  cost_type: LEVELS
+  # Typing the aliases below will execute the report command
+  aliases:
+    - report
+    - rep
 
-  # NONE to disable
-  # Played when an enchant is removed
-  success_sound: block.anvil.use
+  # Typing the aliases below will execute the reports (staff management) command
+  reports_aliases:
+    - reports
 
-  # NONE to disable
-  # Played when removing an enchant fails
-  fail_sound: entity.villager.no
+  # How many seconds a player must wait between submitting reports
+  cooldown_seconds: 60
 
-```
+  # Maximum number of a player's own open reports allowed at once
+  # 0 = unlimited
+  max_active_per_player: 3
+
+  # Should players be able to type a custom reason instead of picking a preset one?
+  allow_custom_reason: true
+
+  # Should online staff with the manage permission be notified when a new report comes in?
+  notify_staff: true
+
+  # What happens to a report once it's resolved/rejected
+  # KEEP = stays in reports.yml for history, DELETE = removed immediately
+  completed_handling: KEEP
+
+  # The preset reasons shown as buttons in the report GUI
+  reasons:
+    - Hacking / Cheating
+    - Chat Abuse
+    - Exploiting
+    - Scamming
+    - Inappropriate Name/Skin
